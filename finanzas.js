@@ -304,10 +304,22 @@ EVENTOS DEL CAMPO — lluvias, heladas, trabajos, visitas, problemas. Van al dia
 {"accion":"ver_eventos"}
 // El tipo y los milímetros se deducen del texto. La lluvia se acumula y la respuesta dice cuánto va en el mes.
 
-INVERSORES — el capital entra como ingreso de caja; el pago sale con los intereses y cierra al inversor.
+INVERSORES — el capital entra como ingreso de caja; las devoluciones salen de caja.
+El interés corre sobre el saldo pendiente, no sobre el capital original: cada devolución
+cancela primero el interés corrido y después capital.
 {"accion":"nuevo_inversor","inversor":"","capital":0,"tasa":0.08,"notas":""}
+{"accion":"pago_parcial_inversor","inversor":"","monto":0,"fecha":"YYYY-MM-DD","notas":""}
 {"accion":"pago_inversor","inversor":"","fecha":"YYYY-MM-DD"}   // devolucion_inversor hace lo mismo
 {"accion":"ver_inversores"}
+{"accion":"ver_inversor","inversor":""}
+{"accion":"editar_inversor","id":0,"fecha":"YYYY-MM-DD","capital":0,"tasa":0.08,"nombre":"","notas":""}
+{"accion":"borrar_inversor","id":0}
+{"accion":"deshacer_pago_inversor","id":0}
+// pago_parcial deja al inversor ABIERTO; pago_inversor cancela lo que falte y lo cierra.
+// editar_inversor manda solo los campos que cambian y arrastra el ingreso de caja del alta:
+// la fecha es lo que más se corrige, porque los intereses se cuentan desde ahí.
+// borrar_inversor es para un alta equivocada — borra también sus movimientos de caja.
+// Los números de inversor y de pago salen de ver_inversores y ver_inversor.
 
 DIVIDENDOS — retiro de socios: mueve la caja pero NO es gasto del ejercicio.
 {"accion":"registrar_dividendo","socio":"","monto":0,"fecha":"YYYY-MM-DD","notas":""}
