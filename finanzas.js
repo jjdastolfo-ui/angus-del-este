@@ -283,7 +283,14 @@ MOVIMIENTOS
 CUENTAS CORRIENTES — los pagos a proveedor NO afectan el flujo de caja; viven en cc_movimientos, no en transacciones.
 {"accion":"nuevo_proveedor","proveedor":"","notas":""}
 {"accion":"pago_proveedor","proveedor":"","monto":0,"fecha":"YYYY-MM-DD","medio":"EFECTIVO/TRANSFERENCIA/CHEQUE","notas":""}
-{"accion":"ver_cuentas"} · {"accion":"ver_cc_detalle","proveedor":""}
+{"accion":"ver_cuentas"}
+{"accion":"editar_pago_cc","id":0,"monto":0,"fecha":"YYYY-MM-DD","proveedor":"","medio":"","notas":""}
+{"accion":"borrar_pago_cc","id":0}
+{"accion":"editar_proveedor","proveedor":"nombre actual","nombre":"nombre nuevo"}
+{"accion":"borrar_proveedor","proveedor":"nombre"}
+// Un pago a proveedor NO toca el flujo: el gasto entró con la compra, el pago solo cancela deuda.
+// Por eso corregirlo o deshacerlo mueve el saldo del proveedor y nada más.
+// El id de cada pago lo muestra ver_cc_detalle. borrar_proveedor solo anda si no tiene movimientos. · {"accion":"ver_cc_detalle","proveedor":""}
 
 CHEQUES DE TERCEROS — un cheque es un instrumento de cobro que circula; en cartera no mueve el flujo.
 {"accion":"recibir_cheque","monto":0,"recibido_de":"","numero":"","fecha_cobro":"YYYY-MM-DD","es_electronico":true,"kg_carne":0,"concepto_cobro":"VENTA GANADO"}
