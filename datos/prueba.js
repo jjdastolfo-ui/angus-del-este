@@ -171,12 +171,12 @@ ok(pSin.filas[0].padre === null && pSin.filas[0].avisos.some(a => /ningun[oa] de
 ok(!pSin.filas[0].avisos.some(a => /FPP/.test(a) && /73[0-9]|37[0-9]/.test(a)), "no avisa por servicios de otras temporadas");
 
 seccion("Importar CSV");
-const csvV = fs.readFileSync(path.join(__dirname, "nacimientos_el_triunfo_2026-08-31.csv"), "utf8");
+const csvV = fs.readFileSync(path.join(__dirname, "..", "nacimientos_el_triunfo_2026-08-31.csv"), "utf8");
 const imp = relevarMod.importarCsv(db, plantelMod, { texto: csvV, simular: true });
 ok(imp.tipo === "nacimientos" && imp.separador === ";" && imp.mapa.caravana_control === "caravana_numero" && imp.mapa.caravana_color === "caravana_color" && imp.mapa.madre_rp === "madre_rp", "detecta un CSV de nacimientos con ; (caravana control y color)");
 ok(imp.filas[0].provisorio && /^C1/.test(imp.filas[0].rp), "sin columna RP, el ternero queda con RP provisorio C+control");
 ok(imp.leidas === 15 && imp.bien === 15, "lee las 15 filas");
-const csvP = fs.readFileSync(path.join(__dirname, "triunfo_pesadas.csv"), "utf8");
+const csvP = fs.readFileSync(path.join(__dirname, "..", "triunfo_pesadas.csv"), "utf8");
 const imp2 = relevarMod.importarCsv(db, plantelMod, { texto: csvP, simular: true });
 ok(imp2.tipo === "pesadas" && imp2.mapa.peso === "peso" && imp2.mapa.fecha === "fecha", "detecta un CSV de pesadas con ,");
 const pl = relevarMod.planilla(db, { lote_id: 1, campoNombre: "Prueba" }, exportarMod, mods);
@@ -280,7 +280,10 @@ const bot1 = botMod.crear({ plantelMod, animalesMod, destinosMod, exportarMod, r
       return { content: [texto(`Fallaron ${out.total} vacas.`)] };
     }
   ]) });
-ok(bot1.HERRAMIENTAS.map(h => h.name).join() === "plantel,ficha,toros,buscar,consultar,escribir,relevar,crear_tablero,exportar_archivo,destinar,leer_adjunto,importar_adjunto,campos,trasladar,vinculos,finanzas,finanzas_registrar,recordar", "las dieciocho herramientas, en orden fijo");
+// El ORDEN es parte del contrato, no estetica: el prompt se cachea y cambiar
+// el orden de las herramientas invalida el cache, que es lo mas caro que hay.
+// Una herramienta nueva va SIEMPRE al final.
+ok(bot1.HERRAMIENTAS.map(h => h.name).join() === "plantel,ficha,toros,buscar,consultar,escribir,relevar,crear_tablero,exportar_archivo,destinar,leer_adjunto,importar_adjunto,campos,trasladar,vinculos,finanzas,finanzas_registrar,recordar,finanzas_accion,finanzas_consultar", "las veinte herramientas, en orden fijo");
 const eventos = [];
 (async () => {
   const r = await bot1.responder(db, "Prueba", "¿cuántas fallaron?", { campoKey: "principal", canal: "web", usuario: "prueba", onEvento: e => eventos.push(e) });
@@ -307,7 +310,7 @@ const eventos = [];
   ok(params.system[0].cache_control.type === "ephemeral", "manda el cache_control en la parte estable");
   ok(params.model === bot2.modelo && params.thinking.type === "adaptive" && params.output_config.effort === bot2.esfuerzo, "por defecto contesta Opus, con thinking adaptativo y esfuerzo");
   ok(bot2.ruteo === "grande", "por defecto no hay reparto: piensa siempre el bueno");
-  ok(bot2.modelo === (process.env.MODELO || "claude-opus-5") && bot2.modeloSimple === (process.env.MODELO_SIMPLE || "claude-haiku-4-5"), "los dos modelos configurados (Opus 5 y Haiku por defecto)");
+  ok(bot2.modelo === (process.env.MODELO || "claude-opus-5") && bot2.modeloSimple === (process.env.MODELO_SIMPLE || "claude-haiku-5-5"), "los dos modelos configurados (Opus 5 y Haiku 5.5 por defecto)");
   const soloOpus = ["cuántas vacas hay", "ficha de la 23", "hola", "cargá 15 kg a la 100"]
     .filter(t => bot2.elegirModelo(t).modelo !== bot2.modelo);
   ok(!soloOpus.length, "con la configuración de fábrica, todo va a Opus" + (soloOpus.length ? ": " + soloOpus.join(" | ") : ""));
