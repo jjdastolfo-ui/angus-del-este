@@ -468,7 +468,7 @@ function crear(deps) {
   // (consultas al barato, análisis y todo lo que escribe a Opus), y con
   // MODELO_RUTEO=simple va todo al barato. Por defecto, "grande": todo a Opus.
   const modelo = deps.modelo || process.env.MODELO || "claude-opus-5";
-  const modeloSimple = deps.modeloSimple || process.env.MODELO_SIMPLE || "claude-haiku-4-5";
+  const modeloSimple = deps.modeloSimple || process.env.MODELO_SIMPLE || "claude-haiku-5-5";
   const ruteo = String(deps.ruteo || process.env.MODELO_RUTEO || "grande").toLowerCase();
   // "medium" alcanza para casi todo lo del campo y sale bastante menos que "high".
   // Se sube con la variable ESFUERZO cuando hace falta exprimirlo (xhigh, max).
